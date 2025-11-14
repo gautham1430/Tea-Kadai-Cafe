@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tea Kadai Café</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Est. 1995 · Freshly Brewed</p>
+        <h1>Tea Kadai Café</h1>
+        <p>
+          Cozy neighborhood spot for handcrafted coffees, soulful chais, fresh
+          juices, and crunchy snacks. Order, customize, and check out in a few
+          taps.
+        </p>
+        <div class="hero-actions">
+          <a href="#order" class="btn primary">Start an Order</a>
+          <a href="#menu" class="btn ghost">Browse Menu</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <span>Open today</span>
+        <strong>7:00 AM – 10:00 PM</strong>
+        <p>Express pickup under 5 mins.</p>
+      </div>
+    </header>
+
+    <main>
+      <section id="dashboard">
+        <div class="panel">
+          <h2>Menu Manager</h2>
+          <p>Add, edit, or remove menu items on the fly.</p>
+
+          <form id="menu-form">
+            <input type="hidden" id="item-id" />
+            <div class="form-grid">
+              <label>
+                Item name
+                <input type="text" id="item-name" required />
+              </label>
+              <label>
+                Category
+                <select id="item-category" required>
+                  <option value="coffee">Coffee</option>
+                  <option value="tea">Tea</option>
+                  <option value="juice">Juices</option>
+                  <option value="snack">Snacks</option>
+                </select>
+              </label>
+              <label>
+                Price (₹)
+                <input
+                  type="number"
+                  id="item-price"
+                  min="0"
+                  step="0.5"
+                  required
+                />
+              </label>
+              <label>
+                Image URL
+                <input
+                  type="url"
+                  id="item-image"
+                  placeholder="https://..."
+                  required
+                />
+              </label>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn primary">Save Item</button>
+              <button type="reset" class="btn ghost" id="cancel-edit">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="menu" class="section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Handpicked favorites</p>
+            <h2>Menu Selection</h2>
+          </div>
+          <div class="legend">
+            <span class="dot coffee"></span> Coffee
+            <span class="dot tea"></span> Tea
+            <span class="dot juice"></span> Juices
+            <span class="dot snack"></span> Snacks
+          </div>
+        </div>
+        <div id="menu-grid" class="menu-grid"></div>
+      </section>
+
+      <section id="order" class="section order-section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Bill calculator</p>
+            <h2>Customer Order</h2>
+          </div>
+        </div>
+
+        <div class="order-layout">
+          <form id="order-form" class="panel">
+            <h3>Add to Order</h3>
+            <label>
+              Menu item
+              <select id="order-item" required></select>
+            </label>
+            <label>
+              Quantity
+              <input
+                type="number"
+                id="order-qty"
+                min="1"
+                max="20"
+                value="1"
+                required
+              />
+            </label>
+            <button type="submit" class="btn primary">Add Item</button>
+            <button type="button" id="clear-order" class="btn ghost">
+              Clear Order
+            </button>
+          </form>
+
+          <div class="panel">
+            <h3>Order Summary</h3>
+            <ul id="order-list" class="order-list"></ul>
+            <div class="totals">
+              <div>
+                <span>Subtotal</span>
+                <strong id="subtotal">₹0.00</strong>
+              </div>
+              <div>
+                <span>Tax (5%)</span>
+                <strong id="tax">₹0.00</strong>
+              </div>
+              <div>
+                <span>Total</span>
+                <strong id="total">₹0.00</strong>
+              </div>
+            </div>
+            <label class="payment-label">
+              Payment method
+              <select id="payment-method">
+                <option value="Cash">Cash</option>
+                <option value="UPI">UPI</option>
+                <option value="Card">Card</option>
+              </select>
+            </label>
+            <div class="order-buttons">
+              <button class="btn ghost" id="print-invoice">Print Invoice</button>
+              <button class="btn success" id="checkout">Checkout</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© <span id="year"></span> Tea Kadai Café. Crafted with love.</p>
+    </footer>
+
+    <div id="toast-container"></div>
+
+    <template id="menu-card-template">
+      <article class="menu-card">
+        <div class="menu-card__image" tabindex="0">
+          <div class="image-overlay">Add to cart</div>
+          <span class="cart-badge hidden">0</span>
+        </div>
+        <div class="menu-card__body">
+          <div>
+            <h3></h3>
+            <p class="price"></p>
+          </div>
+          <div class="card-actions">
+            <button class="btn tiny edit">Edit</button>
+            <button class="btn tiny danger delete">Delete</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
+
